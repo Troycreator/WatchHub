@@ -1,70 +1,25 @@
-import { useAuth } from "../context/AuthContext";
-import { signOut } from "firebase/auth";
-import { auth } from "../firebase/firebase";
-import { useEffect } from "react";
-import { apiRequest } from "../services/api";
-import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
+import Navbar from "../components/layout/Navbar";
 
 function Home() {
-  const { currentUser } = useAuth();
-  
-  const navigate = useNavigate();
-
-  useEffect(() => {
-
-    async function testBackend() {
-
-        if (!currentUser) return;
-
-        const token = await currentUser.getIdToken();
-
-        console.log(token);
-
-        const data = await apiRequest(
-            "/users/me",
-            "GET",
-            token
-        );
-
-        console.log(data);
-
-    }
-
-    testBackend();
-
-}, [currentUser]);
-
-  const handleSignOut = async () => {
-    try {
-      await signOut(auth);
-      navigate("/");
-    } catch (error) {
-      console.error("Error signing out:", error);
-    }
-  };
-
   return (
-    <div style={{ padding: 40 }}>
-      <h1>WatchHub</h1>
+    <div className="min-h-screen bg-slate-950">
 
-      {currentUser ? (
-        <>
-          <h2>Welcome!</h2>
-          <p>{currentUser.email}</p>
-          <Link to="/search">
-              Go to Search
-          </Link>
+    <Navbar />
 
-          <br />
-          <br />
-          <button onClick={handleSignOut}>Logout</button>
-        </>
-      ) : (
-        <h2>Not logged in</h2>
-      )}
-    </div>
-  );
+    <main className="max-w-7xl mx-auto p-8">
+
+      <h1 className="text-4xl font-bold text-white">
+        Welcome back!
+      </h1>
+
+      <p className="text-slate-400 mt-2">
+        Continue tracking your favourite shows.
+      </p>
+
+    </main>
+
+  </div>
+);
 }
 
 export default Home;

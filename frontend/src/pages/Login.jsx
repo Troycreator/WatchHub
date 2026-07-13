@@ -1,74 +1,91 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
+
 import { auth } from "../firebase/firebase";
 
+import Button from "../components/ui/Button";
+import Input from "../components/ui/Input";
+import Card from "../components/ui/Card";
+
 function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-    const [email,setEmail]=useState("");
-    const [password,setPassword]=useState("");
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const login = async(e)=>{
+  const login = async (e) => {
+    e.preventDefault();
 
-        e.preventDefault();
+    try {
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
 
-        try{
+      navigate("/home");
 
-            const userCredential =
-            await signInWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-            navigate("/home");
+    } catch (error) {
+      alert(error.message);
+    }
+  };
 
-            alert("Logged In!");
+  return (
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
 
-            console.log(userCredential.user);
+      <Card className="w-full max-w-md">
 
-        }catch(error){
+        <h1 className="text-4xl font-bold text-white text-center mb-2">
+          🎬 WatchHub
+        </h1>
 
-            alert(error.message);
+        <p className="text-slate-400 text-center mb-8">
+          Track every movie and TV show you love.
+        </p>
 
-        }
+        <form
+          onSubmit={login}
+          className="space-y-4"
+        >
 
-    };
+          <Input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e)=>setEmail(e.target.value)}
+          />
 
-    return(
+          <Input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e)=>setPassword(e.target.value)}
+          />
 
-        <div style={{padding:40}}>
+          <Button
+            type="submit"
+            className="w-full"
+          >
+            Sign In
+          </Button>
 
-            <h1>Login</h1>
+        </form>
 
-            <form onSubmit={login}>
+        <p className="text-center text-slate-400 mt-6">
+          Don't have an account?{" "}
+          <Link
+            to="/register"
+            className="text-blue-400 hover:underline"
+          >
+            Create one
+          </Link>
+        </p>
 
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e)=>setEmail(e.target.value)}
-                />
+      </Card>
 
-                <br/><br/>
-
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e)=>setPassword(e.target.value)}
-                />
-
-                <br/><br/>
-
-                <button>Login</button>
-
-            </form>
-
-        </div>
-
-    );
-
+    </div>
+  );
 }
 
 export default Login;

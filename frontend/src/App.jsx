@@ -4,44 +4,70 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Home from "./pages/Home";
 import Search from "./pages/Search";
+import Watchlist from "./pages/Watchlist";
+import Profile from "./pages/Profile";
+import Details from "./pages/Details";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
 
-    return (
+        {/* Public Routes */}
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-        <BrowserRouter>
+        {/* Protected Routes */}
+        <Route
+          path="/home"
+          element={
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          }
+        />
 
-            <Routes>
+        <Route
+          path="/search"
+          element={
+            <ProtectedRoute>
+              <Search />
+            </ProtectedRoute>
+          }
+        />
 
-                <Route path="/" element={<Login />} />
+        <Route
+          path="/watchlist"
+          element={
+            <ProtectedRoute>
+              <Watchlist />
+            </ProtectedRoute>
+          }
+        />
 
-                <Route path="/register" element={<Register />} />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
 
-                <Route
-                    path="/home"
-                    element={
-                        <ProtectedRoute>
-                            <Home />
-                        </ProtectedRoute>
-                    }
-                />
-                <Route
-                    path="/search"
-                    element={
-                        <ProtectedRoute>
-                            <Search />
-                        </ProtectedRoute>
-                    }
-                />
+        <Route
+          path="/details/:id"
+          element={
+            <ProtectedRoute>
+              <Details />
+            </ProtectedRoute>
+          }
+        />
 
-            </Routes>
-
-        </BrowserRouter>
-
-    );
-
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;

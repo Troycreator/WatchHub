@@ -15,19 +15,19 @@ function Navbar() {
   const linkClass = (path) =>
     `px-4 py-2 rounded-lg transition ${
       location.pathname === path
-        ? "bg-blue-600 text-white"
+        ? "bg-violet-600 text-white"
         : "text-slate-300 hover:bg-slate-800"
     }`;
 
   return (
-    <nav className="bg-slate-900 border-b border-slate-800">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    <nav  className=" sticky top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl">
+      <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-10">
 
         <Link
           to="/home"
-          className="text-2xl font-bold text-blue-400"
+          className="text-3xl font-black tracking-tight text-white"
         >
-          🎬 WatchHub
+          🎬 WATCHHUB
         </Link>
 
         <div className="flex gap-2">
